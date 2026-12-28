@@ -1,0 +1,7 @@
+# Copy this file to application-local.properties (which is git-ignored)
+# and fill in your real MySQL credentials.
+# Spring Boot automatically loads ./application-local.properties on startup.
+
+spring.datasource.url=jdbc:mysql://localhost:3306/rememberme?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+spring.datasource.username=root
+spring.datasource.password=REPLACE_WITH_YOUR_MYSQL_PASSWORD
