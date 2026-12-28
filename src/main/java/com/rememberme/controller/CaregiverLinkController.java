@@ -2,6 +2,7 @@ package com.rememberme.controller;
 
 import com.rememberme.dto.LinkPatientRequest;
 import com.rememberme.dto.LinkedPatientResponse;
+import com.rememberme.dto.PatientProfileUpdateRequest;
 import com.rememberme.service.CaregiverLinkService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,17 @@ public class CaregiverLinkController {
     ) {
         LinkedPatientResponse linked = caregiverLinkService.linkPatient(authentication.getName(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(linked);
+    }
+
+    @PutMapping("/{patientId}/profile")
+    public ResponseEntity<LinkedPatientResponse> updatePatientProfile(
+            Authentication authentication,
+            @PathVariable Long patientId,
+            @Valid @RequestBody PatientProfileUpdateRequest request
+    ) {
+        return ResponseEntity.ok(
+                caregiverLinkService.updatePatientProfile(authentication.getName(), patientId, request)
+        );
     }
 
     @DeleteMapping("/{patientId}")

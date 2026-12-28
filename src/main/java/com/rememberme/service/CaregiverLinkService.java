@@ -3,6 +3,7 @@ package com.rememberme.service;
 import com.rememberme.dto.LinkPatientRequest;
 import com.rememberme.dto.LinkedCaregiverResponse;
 import com.rememberme.dto.LinkedPatientResponse;
+import com.rememberme.dto.PatientProfileUpdateRequest;
 import com.rememberme.entity.Caregiver;
 import com.rememberme.entity.CaregiverPatient;
 import com.rememberme.entity.Patient;
@@ -75,6 +76,23 @@ public class CaregiverLinkService {
         link.setPrimaryCaregiver(isFirstCaregiver);
         link = caregiverPatientRepository.save(link);
 
+        return toLinkedPatientResponse(link);
+    }
+
+    @Transactional
+    public LinkedPatientResponse updatePatientProfile(
+            String caregiverUsername,
+            Long patientId,
+            PatientProfileUpdateRequest request
+    ) {
+        Caregiver caregiver = getCaregiverByUsername(caregiverUsername);
+        CaregiverPatient link = caregiverPatientRepository.findByCaregiverIdAndPatientId(caregiver.getId(), patientId)
+                .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN, "You are not linked to this patient."));
+        Patient patient = link.getPatient();
+        patient.setBloodGroup(request.bloodGroup() != null && !request.bloodGroup().isBlank() ? request.bloodGroup().trim() : null);
+        patient.setEmergencyContact(request.emergencyContact() != null && !request.emergencyContact().isBlank() ? request.emergencyContact().trim() : null);
+        patient.setNotes(request.notes() != null && !request.notes().isBlank() ? request.notes().trim() : null);
+        patientRepository.save(patient);
         return toLinkedPatientResponse(link);
     }
 
